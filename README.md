@@ -58,49 +58,5 @@ No build step is needed. FINOVA is a single HTML file.
 
 Locally: download index.html and open it in a browser.
 
-On GitHub Pages:
 
-Upload index.html to a public repository.
-Go to Settings, then Pages.
-Set Source to Deploy from a branch, choose main and /(root), then Save.
-Your site goes live at https://YOUR-USERNAME.github.io/REPO-NAME/ in a minute or two.
-Download the UX case study
-Log in and open UX case study in the sidebar.
-Press Ctrl + P (Cmd + P on Mac).
-Choose Save as PDF.
-
-The page's print styles hide everything except the case study.
-
-Tech
-HTML, CSS and vanilla JavaScript in one file, with no framework and no dependencies
-Fonts: Red Hat Display and Instrument Sans from Google Fonts
-Charts drawn with inline SVG
-Design
-
-The visual system uses a blue-to-green gradient taken from the IITM Pravartak brochure:
-
-Role	Color
-Royal blue	#2B5FCE
-Teal	#3E8DA5
-Fresh green	#5AB57A
-Navy text	#12263F
-
-Amber and red are kept only for the "Close" and "Over" budget warnings.
-
-Content rules:
-
-Planned amounts are always labelled apart from actual spending.
-Currency uses tabular numerals.
-FINOVA never asks for bank passwords, OTPs or PINs.
-Limitations
-Demo login only. The credentials are checked in the browser and are visible in the page's source code. This is not real security. Do not enter real personal or financial data.
-No saved data. Expenses, points and profile changes live in memory and reset when you refresh.
-Sample data. The starting expenses and the weekly league friends are made up.
-Light theme only. The glass design uses a single light theme.
-Roadmap
-Real sign-up, secure login and password reset
-A database so data is saved between visits
-Recurring bills and unpaid-commitment tracking
-Shared household budgets
-Streak freeze, no-spend day challenges and savings milestones
 User testing with 5 to 8 people, measuring time to the first approved plan
