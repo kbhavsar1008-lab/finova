@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FINOVA – Smart budget tracker</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Red+Hat+Display:wght@600;700&display=swap">
+<style>
+:root{--p:#012D1D;--onp:#fff;--pc:#1B4332;--onpc:#CFFBE2;--sc:#D5E7DB;--bg:#F9FAF6;--card:#fff;--low:#F3F4F1;--tx:#1A1C1A;--tx2:#414844;--ol:#C1C8C2;--ok:#156C3E;--okc:#D3F3DF;--wn:#9A5B00;--wnc:#FFECD6;--er:#BA1A1A;--erc:#FFDAD6;
+--hd:"Red Hat Display",system-ui,sans-serif;--bd:"Instrument Sans",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--p:#A5D0B9;--onp:#0E3727;--pc:#1B4332;--sc:#3D4D44;--bg:#121412;--card:#1E201E;--low:#1A1C1A;--tx:#E2E3E0;--tx2:#C1C8C2;--ol:#414844;--okc:#12361F;--ok:#7fd9a2;--wnc:#3a2a10;--wn:#f0b45a;--erc:#93000A;--er:#FFB4AB}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 14px/20px var(--bd);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--hd);margin:0;letter-spacing:-.2px}h1{font-size:32px;line-height:40px}h2{font-size:24px;line-height:32px}h3{font-size:16px;line-height:24px;font-family:var(--bd);font-weight:600}
+p{margin:0}.mut{color:var(--tx2)}
+.shell{display:flex;min-height:100vh}
+nav{width:260px;flex:none;background:var(--card);border-right:1px solid var(--ol);padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{font:700 20px var(--hd);color:var(--p);padding:0 8px 24px}
+nav button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;color:var(--tx);padding:10px 12px;border-radius:12px;font:600 14px var(--bd);cursor:pointer;transition:background .12s ease-out}
+nav button:hover{background:var(--low)}nav button.on{background:var(--sc);color:var(--tx)}
+nav i{font-style:normal;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ol);display:grid;place-items:center;font-size:12px;flex:none}
+nav button.on i{background:var(--p);color:var(--onp);border-color:var(--p)}nav button.done i{background:var(--ok);color:#fff;border-color:var(--ok)}
+nav hr{border:0;border-top:1px solid var(--ol);margin:16px 0}
+main{flex:1;min-width:0;padding:32px 24px 64px}.in{max-width:1100px;margin:0 auto}
+.top{display:none;position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--ol);padding:12px 16px;align-items:center;gap:12px}
+.top button{border:1px solid var(--ol);background:none;border-radius:10px;padding:6px 12px;color:var(--tx);font:600 14px var(--bd)}
+.card{background:var(--card);border:1px solid var(--ol);border-radius:16px;padding:24px;box-shadow:0 1px 3px rgba(1,45,29,.04),0 6px 16px rgba(1,45,29,.03)}
+.low{background:var(--low);border-radius:12px;padding:16px}
+.grid{display:grid;gap:24px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.row{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btn{background:var(--p);color:var(--onp);border:0;border-radius:9999px;padding:12px 24px;font:600 14px var(--bd);cursor:pointer;transition:opacity .12s ease-out}.btn:hover{opacity:.9}
+.btn.alt{background:none;color:var(--tx);border:1px solid var(--ol)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+label{display:block;font-weight:600;font-size:12px;margin-bottom:6px}
+input,select{width:100%;border:1px solid var(--ol);background:var(--card);color:var(--tx);border-radius:12px;padding:12px;font:400 14px var(--bd)}
+.pill{display:inline-block;border-radius:9999px;padding:2px 10px;font:600 12px var(--bd)}.ok{background:var(--okc);color:var(--ok)}.wn{background:var(--wnc);color:var(--wn)}.er{background:var(--erc);color:var(--er)}
+.big{font:700 44px/52px var(--hd);letter-spacing:-.5px}
+.bar{height:8px;background:var(--low);border-radius:9999px;overflow:hidden;margin-top:8px}.bar b{display:block;height:100%;background:var(--ok);border-radius:9999px;transition:width .24s cubic-bezier(.2,0,0,1)}
+.bar.wn b{background:var(--wn)}.bar.er b{background:var(--er)}
+.donut{width:160px;height:160px;border-radius:50%;margin:auto;display:grid;place-items:center}.donut span{background:var(--card);width:104px;height:104px;border-radius:50%;display:grid;place-items:center;text-align:center;font:600 12px var(--bd)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--ol)}th{font-size:12px;color:var(--tx2)}td.r,th.r{text-align:right}
+.tbl{overflow-x:auto}.view{display:none}.view.on{display:block}
+.hero{background:var(--pc);color:var(--onpc);border-radius:24px;padding:40px}.hero h1{color:#fff;max-width:18ch}.hero p{max-width:52ch;margin:16px 0 24px}.hero .btn{background:#CFFBE2;color:#012D1D}
+.cat{display:grid;grid-template-columns:140px 1fr 96px;gap:16px;align-items:center;padding:10px 0}
+input[type=range]{padding:0;accent-color:var(--p)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--p);color:var(--onp);padding:12px 20px;border-radius:9999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .24s}.toast.on{opacity:1}
+.case h2{margin:28px 0 8px;font-size:20px}.case ul{margin:8px 0;padding-left:20px}.case li{margin:4px 0}
+@media(max-width:1023px){nav{position:fixed;z-index:10;left:0;top:0;transform:translateX(-100%);transition:transform .24s cubic-bezier(.2,0,0,1);padding-top:calc(24px + env(safe-area-inset-top,0px))}nav.open{transform:none}.top{display:flex}.g2,.g3{grid-template-columns:1fr}main{padding:24px 16px 64px}.hero{padding:24px}h1{font-size:30px;line-height:38px}.cat{grid-template-columns:1fr 90px}.cat input{grid-column:1/-1;grid-row:2}}
+@media print{nav,.top,.toast,.noprint{display:none!important}.view{display:none!important}#v-case{display:block!important}body{background:#fff;color:#000}.card{box-shadow:none}}
+:root:root:root{--p:#2B5FCE;--onp:#fff;--pc:#1E4A8C;--onpc:#fff;--sc:rgba(43,95,206,.14);--bg:#E4EFF8;--card:rgba(255,255,255,.58);--low:rgba(255,255,255,.55);--tx:#12263F;--tx2:#3F5570;--ol:rgba(26,58,92,.14);--ok:#2F8A3A;--okc:rgba(90,181,122,.22);color-scheme:light}
+body{background:linear-gradient(135deg,#DDEBFB 0%,#E6F3F1 50%,#DDF3E6 100%) fixed;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.35;pointer-events:none;will-change:transform;animation:fl 40s ease-in-out infinite alternate}
+body::before{width:46vmax;height:46vmax;left:-12vmax;top:-10vmax;background:#2B5FCE}
+body::after{width:40vmax;height:40vmax;right:-10vmax;bottom:-12vmax;background:#5AB57A;animation-delay:-9s}
+@keyframes fl{to{transform:translate(6vmax,5vmax) scale(1.15)}}
+nav,.top{background:rgba(255,255,255,.5);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border-color:rgba(255,255,255,.6)}
+.logo{background:linear-gradient(90deg,#2B5FCE,#5AB57A);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:24px}
+nav button.on{background:linear-gradient(135deg,rgba(43,95,206,.18),rgba(90,181,122,.22));box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+nav button.on i{background:linear-gradient(135deg,#2B5FCE,#5AB57A);border:0}
+.card{position:relative;overflow:hidden;background:var(--card);border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 8px 32px rgba(26,58,92,.1),inset 0 1px 0 rgba(255,255,255,.8)}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.75),transparent 60%);opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}
+.low{border:1px solid rgba(255,255,255,.75)}
+.hero{background:linear-gradient(135deg,#2B5FCE 0%,#3E8DA5 55%,#5AB57A 100%);color:#fff;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(43,95,206,.3)}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(10px);pointer-events:none;animation:none}
+.hero .btn{background:#fff;color:#1E4A8C}
+.btn{background:linear-gradient(135deg,#2B5FCE,#3E8DA5 60%,#5AB57A);color:#fff;box-shadow:0 6px 20px rgba(43,95,206,.3);transition:transform .15s,box-shadow .15s}
+.btn:hover{opacity:1;transform:translateY(-2px) scale(1.02);box-shadow:0 10px 28px rgba(43,95,206,.4)}.btn:active{transform:scale(.97)}
+.btn.alt{background:rgba(255,255,255,.5);color:var(--tx);box-shadow:none;border:1px solid rgba(255,255,255,.85)}
+input,select{background:rgba(255,255,255,.7);border-color:rgba(26,58,92,.15)}
+.big{background:linear-gradient(90deg,#2B5FCE,#5AB57A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar{background:rgba(26,58,92,.1)}.bar b{background:linear-gradient(90deg,#2B5FCE,#5AB57A);transition:width 1.1s cubic-bezier(.2,0,0,1)}
+.bar.wn b{background:linear-gradient(90deg,#E0A030,#9A5B00)}.bar.er b{background:linear-gradient(90deg,#E06060,#BA1A1A)}
+.donut{box-shadow:0 10px 30px rgba(43,95,206,.2)}.donut span{background:rgba(255,255,255,.85)}
+tbody tr{transition:background .12s}tbody tr:hover{background:rgba(255,255,255,.6)}
+.toast{background:linear-gradient(135deg,#2B5FCE,#5AB57A)}
+#sp{position:fixed;top:0;left:0;right:0;height:3px;z-index:20;background:linear-gradient(90deg,#2B5FCE,#5AB57A);transform:scaleX(0);transform-origin:0}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s cubic-bezier(.2,0,0,1)}
+.rv.vis{opacity:1;transform:none}
+.rv.done{transition:box-shadow .3s}
+.card:hover{box-shadow:0 12px 36px rgba(43,95,206,.14),inset 0 1px 0 #fff}
+.cf{position:fixed;top:60%;width:8px;height:12px;border-radius:2px;z-index:30;pointer-events:none;animation:cf 1.3s cubic-bezier(.2,.7,.3,1) forwards}@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.dw{position:relative;width:min(100%,280px);margin:auto}.dw svg{width:100%;display:block;overflow:visible}.dw .vp{pointer-events:none;transition:transform .35s cubic-bezier(.2,0,0,1),opacity .25s}.dw .hp{fill:transparent;cursor:pointer}
+#dnt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;font:600 12px var(--bd);padding:0 25%}
+#tip{position:fixed;z-index:40;pointer-events:none;min-width:200px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.78);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.9);box-shadow:0 16px 40px rgba(26,58,92,.25);opacity:0;transform:translate(-50%,-100%) translateY(-4px) scale(.9);transition:opacity .2s,transform .3s cubic-bezier(.2,0,0,1),left .25s cubic-bezier(.2,0,0,1),top .25s cubic-bezier(.2,0,0,1)}
+#tip.on{opacity:1;transform:translate(-50%,-100%) translateY(-16px) scale(1)}
+.me{margin:0 0 16px;border:1px solid rgba(255,255,255,.8)!important;background:rgba(255,255,255,.5)!important}.me span{display:block}.me b{font-size:13px}.me small{display:block;font-size:11px;color:var(--tx2);font-weight:500}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2B5FCE,#5AB57A);color:#fff;display:grid;place-items:center;font:700 14px var(--hd);flex:none}.av.lg{width:72px;height:72px;font-size:26px}
+.ring{position:relative;width:120px;height:120px;flex:none}.ring>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ring b{font:700 32px/36px var(--hd)}.ring span{font-size:11px;color:var(--tx2)}
+#rc{transition:stroke-dashoffset 1.2s cubic-bezier(.2,0,0,1)}
+.dt{width:26px;height:26px;border-radius:50%;background:rgba(26,58,92,.1);transition:background .3s}.dt.on{background:linear-gradient(135deg,#2B5FCE,#5AB57A)}
+.bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}.tl{text-align:center;padding:16px 8px;border-radius:12px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8)}.tl.off{opacity:.45;filter:grayscale(1)}.tl i{font-style:normal;font-size:28px;display:block}
+.q{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 0;align-items:center}
+body:not(.app) .shell,body:not(.app) .top{display:none}
+body.app #land,body.app #login{display:none}
+#login{display:none;min-height:100vh;place-items:center;padding:24px}body.lg #login{display:grid}body.lg #land{display:none}
+.pub{max-width:1100px;margin:0 auto;padding:0 24px}
+.lnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:rgba(255,255,255,.55);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border-bottom:1px solid rgba(255,255,255,.7)}
+.lk{background:none;border:0;color:var(--p);font:600 14px var(--bd);cursor:pointer;text-decoration:none;padding:8px 12px;border-radius:9999px;transition:background .12s}.lk:hover{background:rgba(43,95,206,.1)}
+.g4{grid-template-columns:repeat(4,1fr)}#how,#why{scroll-margin-top:90px}
+.sec{margin:56px 0 24px}.sec p{max-width:60ch;margin-top:4px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(max-width:1023px){.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.g4{grid-template-columns:1fr}.lnav a.lk{display:none}}
+@media(max-width:1023px){nav{background:rgba(255,255,255,.88)}}
+@media print{body{background:#fff!important}body::before,body::after,#sp{display:none}.rv{opacity:1!important;transform:none!important;filter:none!important}.card{backdrop-filter:none;background:#fff}}
+@media(prefers-reduced-motion:reduce){body::before,body::after,.hero::after{animation:none}.rv{opacity:1;transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="land"><header class="lnav"><div class="pub row" style="padding-top:12px;padding-bottom:12px"><span class="logo" style="padding:0">FINOVA</span><div class="row" style="gap:4px"><a href="#how" class="lk">How it works</a><a href="#why" class="lk">Why FINOVA</a><button class="btn" data-scr="lg">Log in</button></div></div></header>
+<div class="pub" style="padding-top:32px;padding-bottom:32px">
+<div class="hero"><h1>Plan your month. Own your money.</h1><p>FINOVA turns your salary into a simple monthly plan, tracks what you actually spend, and explains why it changed. No jargon, no bank passwords.</p><div class="row" style="justify-content:flex-start;gap:12px"><button class="btn" data-scr="lg">Get started</button><a class="btn alt" href="#how" style="text-decoration:none">See how it works</a></div></div>
+<div class="card" style="margin-top:24px"><div class="grid g2" style="align-items:center"><div><h3>See where it all goes</h3><p class="mut" style="margin-top:4px">“Housing &amp; rent took 34.3% ($1,850) of your $5,400 income.” FINOVA explains the why behind every number, using your real figures.</p></div><div><div class="row"><b>Food &amp; groceries</b><span>$210 of $800</span></div><div class="bar"><b style="width:0" data-w="26"></b></div><div class="row" style="margin-top:12px"><b>Transport</b><span>$65 of $400</span></div><div class="bar"><b style="width:0" data-w="16"></b></div><div class="row" style="margin-top:12px"><b>Fun &amp; other</b><span>$430 of $500</span></div><div class="bar wn"><b style="width:0" data-w="86"></b></div></div></div></div>
+<div class="sec" id="how"><h2>How FINOVA works</h2><p class="mut">Four steps, about five minutes a month.</p></div>
+<div class="grid g4"><div class="card"><div class="av">1</div><h3 style="margin:12px 0 4px">Set your income</h3><p class="mut">Enter your monthly take-home and a savings goal. FINOVA suggests a balanced starting point.</p></div><div class="card"><div class="av">2</div><h3 style="margin:12px 0 4px">Plan every dollar</h3><p class="mut">Slide each category up or down and watch what is left to assign, until every dollar has a job.</p></div><div class="card"><div class="av">3</div><h3 style="margin:12px 0 4px">Track what you spend</h3><p class="mut">Log expenses in seconds. Your dashboard shows each category as On track, Close or Over.</p></div><div class="card"><div class="av">4</div><h3 style="margin:12px 0 4px">Review and plan next month</h3><p class="mut">See what changed and why, then approve a suggested plan for next month.</p></div></div>
+<div class="sec" id="why"><h2>How FINOVA keeps your budget on track</h2><p class="mut">Built so a budget survives past the first week.</p></div>
+<div class="grid g3"><div class="card"><h3>Actual and planned, never mixed</h3><p class="mut" style="margin-top:4px">Recorded spending, planned amounts and unpaid commitments are labelled apart, so nothing is counted twice.</p></div><div class="card"><h3>Early budget alerts</h3><p class="mut" style="margin-top:4px">Categories turn Close or Over before the month runs away, so you can adjust in time.</p></div><div class="card"><h3>Insights that explain why</h3><p class="mut" style="margin-top:4px">Plain-language notes with your real numbers, never judgmental or full of jargon.</p></div><div class="card"><h3>A habit loop that sticks</h3><p class="mut" style="margin-top:4px">Daily check-ins, quests, badges and levels reward you for staying consistent.</p></div><div class="card"><h3>Next month in one tap</h3><p class="mut" style="margin-top:4px">The review suggests next month’s plan from what really happened. Approve it or edit it.</p></div><div class="card"><h3>Private by design</h3><p class="mut" style="margin-top:4px">FINOVA never asks for your bank passwords, OTPs or PINs.</p></div></div>
+<div class="card" style="margin-top:40px;text-align:center"><h2>Ready to plan your month?</h2><p class="mut" style="margin:8px 0 20px">Log in and build your first budget in minutes.</p><button class="btn" data-scr="lg">Log in to FINOVA</button></div>
+<p class="mut" style="text-align:center;padding:24px 0 8px">FINOVA · Smart budget tracker prototype</p></div></div>
+<section id="login"><div class="card" style="width:min(100%,420px)"><span class="logo" style="padding:0">FINOVA</span><h2 style="margin-top:16px">Welcome back</h2><p class="mut" style="margin:4px 0 20px">Log in with your email ID or phone number.</p>
+<div style="margin-bottom:16px"><label for="lid">Email ID or phone number</label><input id="lid" autocomplete="username" placeholder="name@example.com or +91 98765 43210"></div>
+<div style="margin-bottom:8px"><label for="lpw">Password</label><div style="position:relative"><input id="lpw" type="password" autocomplete="current-password" style="padding-right:76px"><button type="button" id="lsh" class="lk" style="position:absolute;right:4px;top:4px">Show</button></div></div>
+<p id="lerr" role="alert" style="color:var(--er);min-height:20px;margin-bottom:12px"></p><button class="btn" id="lgo" style="width:100%">Log in</button>
+<div class="low" style="margin-top:20px"><p class="mut"><b>Demo account</b><br><span id="dh"></span></p><button class="btn alt" id="ldemo" style="margin-top:8px">Fill demo details</button></div>
+<p style="margin-top:16px"><a href="#" class="lk" data-scr="">Back to home</a></p></div></section>
+<div class="top"><button id="mb" aria-label="Open menu">Menu</button><b style="font:700 18px var(--hd)">FINOVA</b></div>
+<div class="shell">
+<nav id="nav"><div class="logo">FINOVA</div><button class="me" id="me" data-v="prof"></button><div id="steps"></div><hr><button data-v="rew"><i>🏆</i>Rewards</button><button data-v="prof"><i>👤</i>Profile</button><button data-v="case"><i>★</i>UX case study</button><button id="lo"><i>↩</i>Log out</button></nav>
+<main><div class="in">
+
+<section class="view on" id="v-0"><div class="hero"><h1>Your money, finally making sense.</h1><p>Plan your month, record what you spend, and approve next month’s budget in minutes. No jargon, no bank passwords.</p><button class="btn" data-go="1">Start my plan</button></div>
+<div class="grid g3" style="margin-top:24px"><div class="card"><h3>Plan</h3><p class="mut">Set income and give every dollar a job.</p></div><div class="card"><h3>Track</h3><p class="mut">Log expenses and see budget alerts early.</p></div><div class="card"><h3>Review</h3><p class="mut">Learn what changed and approve next month.</p></div></div></section>
+
+<section class="view" id="v-1"><h2>Set up your income</h2><p class="mut" style="margin:4px 0 24px">We use this to suggest a balanced plan. You can change it later.</p>
+<div class="card grid g2"><div><label for="inc">Monthly take-home income ($)</label><input id="inc" type="number" value="5400"></div><div><label for="goal">Savings goal (% of income)</label><select id="goal"><option>10</option><option selected>20</option><option>30</option></select></div>
+<div class="low" style="grid-column:1/-1"><p><b>Why 20%?</b> It’s a common starting point. At $5,400 that is $1,080 set aside before spending starts.</p></div>
+<div style="grid-column:1/-1"><button class="btn" data-go="2">Build my budget</button></div></div></section>
+
+<section class="view" id="v-2"><h2>Plan December 2026</h2><p class="mut" style="margin:4px 0 24px">Planned amounts are estimates. Nothing is recorded until you add an expense.</p>
+<div class="card"><div id="cats"></div><div class="low row" style="margin-top:16px"><div><b>Left to assign</b><p class="mut" id="left"></p></div><button class="btn" id="approve">Approve plan</button></div></div></section>
+
+<section class="view" id="v-3"><div class="row"><div><h2>Dashboard</h2><p class="mut">Dec 6, 2026 · Actual recorded vs planned</p></div><button class="btn" data-go="4">Add expense</button></div>
+<div class="grid g2" style="margin-top:24px"><div class="card"><p class="mut">Spent this month</p><div class="big" id="spent"></div><p class="mut" id="ins" style="margin-top:8px"></p></div><div class="card"><div class="dw"><svg id="ds" viewBox="0 0 220 220" role="img" aria-label="Spending by category"></svg><div id="dnt"></div></div><div id="lg" class="row" style="justify-content:center;gap:8px 14px;margin-top:12px"></div></div></div>
+<div class="card" style="margin-top:24px"><h3 style="margin-bottom:8px">Budget by category</h3><div id="prog"></div></div>
+<div class="card tbl" style="margin-top:24px"><h3>Recent expenses</h3><table><thead><tr><th>Date</th><th>Item</th><th>Category</th><th class="r">Amount</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div style="margin-top:24px"><button class="btn alt" data-go="5">Review month and plan next</button></div></section>
+
+<section class="view" id="v-4"><h2>Add expense</h2><p class="mut" style="margin:4px 0 24px">Recorded as an actual expense in the category you choose.</p>
+<div class="card grid g2"><div><label for="ei">What did you buy?</label><input id="ei" placeholder="e.g. Weekly groceries"></div><div><label for="ea">Amount ($)</label><input id="ea" type="number" placeholder="0.00"></div><div><label for="ec">Category</label><select id="ec"></select></div><div><label for="ed">Date</label><input id="ed" type="date" value="2026-12-06"></div>
+<div style="grid-column:1/-1" class="row"><p class="mut" id="err" style="color:var(--er)"></p><button class="btn" id="save">Save expense</button></div></div></section>
+
+<section class="view" id="v-5"><h2>December review</h2><p class="mut" style="margin:4px 0 24px">Here’s what happened, why, and a suggested plan for January.</p>
+<div class="card"><div id="rev"></div></div>
+<div class="card" style="margin-top:24px"><h3>Suggested January plan</h3><p class="mut" id="sug" style="margin:4px 0 16px"></p><div class="row"><button class="btn" id="ap2">Approve next-month plan</button><button class="btn alt" data-go="2">Edit plan</button></div></div></section>
+
+<section class="view" id="v-rew"><h2>Rewards</h2><p class="mut" style="margin:4px 0 24px">Earn points for good money habits. You level up every 150 points.</p>
+<div class="card" id="rh"></div>
+<div class="grid g2" style="margin-top:24px"><div class="card"><h3>Quests</h3><div id="rq"></div></div><div class="card"><h3>Weekly league</h3><div id="rl"></div></div></div>
+<div class="card" style="margin-top:24px"><h3 style="margin-bottom:12px">Badges</h3><div class="bg" id="rb"></div></div>
+<div class="card tbl" style="margin-top:24px"><h3>How to earn points</h3><table><tbody><tr><td>Daily check-in (streak bonus grows daily)</td><td class="r">+12 to +24</td></tr><tr><td>Log an expense</td><td class="r">+10</td></tr><tr><td>Log 3 expenses (quest)</td><td class="r">+30</td></tr><tr><td>Set a savings goal of 20% or more</td><td class="r">+20</td></tr><tr><td>Approve your monthly plan</td><td class="r">+50</td></tr><tr><td>Review the month</td><td class="r">+25</td></tr><tr><td>Finish the month under budget</td><td class="r">+40</td></tr><tr><td>Approve next month’s plan</td><td class="r">+50</td></tr><tr><td>Complete your profile</td><td class="r">+30</td></tr></tbody></table></div></section>
+<section class="view" id="v-prof"><h2>Your profile</h2><p class="mut" style="margin:4px 0 24px">Update your details any time. We never ask for bank passwords or OTPs.</p>
+<div class="card grid g2"><div class="row" style="grid-column:1/-1;justify-content:flex-start"><div class="av lg" id="pav"></div><div><h3 id="pnm"></h3><p class="mut" id="pls"></p></div></div>
+<div><label for="pn">Full name</label><input id="pn" autocomplete="name"></div><div><label for="pe">Email ID</label><input id="pe" type="email" autocomplete="email"></div><div><label for="pph">Contact number</label><input id="pph" type="tel" autocomplete="tel"></div><div></div>
+<div style="grid-column:1/-1" class="row"><p id="perr" style="color:var(--er)"></p><button class="btn" id="psave">Save changes</button></div></div></section>
+<section class="view" id="v-case"><div class="card case"><div class="row noprint"><span class="mut">Tip: use Export → PDF on this artifact page to download.</span></div>
+<h1>FINOVA: UX case study</h1><p class="mut">Smart budget tracker · Product design · 2026</p>
+<h2>Problem</h2><p>Young professionals earn a monthly salary but can’t tell where it goes. Existing apps feel like accounting software, mix estimates with real spending, and ask for sensitive bank credentials.</p>
+<h2>Users and goals</h2><ul><li><b>Salaried professionals and freelancers:</b> want a clear monthly picture in under five minutes.</li><li><b>Households:</b> need shared visibility without jargon.</li></ul>
+<h2>Insights that shaped the design</h2><ul><li>People distrust apps that blur planned and actual money, so we label them separately everywhere.</li><li>Budgets fail at setup, so the plan screen shows “left to assign” live.</li><li>Alerts feel judgmental, so insights explain why using real numbers.</li></ul>
+<h2>The end-to-end flow</h2><p>Welcome → Income setup → Plan budget → Dashboard → Add expense → Monthly review → Approve next month. Each step has one primary action, and progress shows in the sidebar.</p>
+<h2>Key decisions</h2><ul><li><b>Forest-green palette</b> signals calm and trust; semantic colors are reserved for budget status.</li><li><b>Tabular numerals</b> keep currency scannable.</li><li><b>Responsive shell:</b> 260px sidebar on desktop, drawer on mobile.</li><li><b>No bank passwords or OTPs</b> are ever requested.</li></ul>
+<h2>Outcome</h2><p>A working prototype that lets a user plan, record, and review a month in one flow. Contrast and keyboard focus are built in, and dark mode follows the device.</p>
+<h2>Next steps</h2><ul><li>Test with 5 to 8 users and measure time to first approved plan.</li><li>Add recurring bills and unpaid-commitment tracking.</li><li>Add shared household budgets.</li></ul></div></section>
+
+</div></main></div><div id="sp"></div><div id="tip" role="status"></div><div class="toast" id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const money=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});
+const names=['Welcome','Income','Plan budget','Dashboard','Add expense','Review'];
+const cols=['#2B5FCE','#3E8DA5','#5AB57A','#1A3A5C','#8CD3A8','#7FA8F0'];
+let income=5400,cur=0,done=new Set();
+const plan={'Housing & rent':1850,'Food & groceries':800,'Transport':400,'Bills & utilities':350,'Savings':1080,'Fun & other':500};
+const exp=[{d:'Dec 1, 2026',i:'December rent',c:'Housing & rent',a:1850},{d:'Dec 3, 2026',i:'Groceries',c:'Food & groceries',a:210},{d:'Dec 4, 2026',i:'Metro pass',c:'Transport',a:65},{d:'Dec 5, 2026',i:'Electricity',c:'Bills & utilities',a:120}];
+const keys=Object.keys(plan);
+$('#steps').innerHTML=names.map((n,i)=>`<button data-v="${i}"><i>${i+1}</i>${n}</button>`).join('');
+$('#ec').innerHTML=keys.map(k=>`<option>${k}</option>`).join('');
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200);if(/approved/.test(t))confetti()}
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,ease=t=>1-Math.pow(1-t,3);
+function anim(fn,ms=900){const s=performance.now();ms=RM?1:ms;(function f(n){const t=Math.min(1,(n-s)/ms);fn(ease(t));if(t<1)requestAnimationFrame(f)})(s)}
+function count(el,v){anim(t=>el.textContent=money(Math.round(v*t)),800)}
+const arc=(a0,a1,R,r)=>{const c=(a,q)=>[110+Math.sin(a)*q,110-Math.cos(a)*q],l=a1-a0>Math.PI?1:0,[x0,y0]=c(a0,R),[x1,y1]=c(a1,R),[x2,y2]=c(a1,r),[x3,y3]=c(a0,r);return `M${x0} ${y0}A${R} ${R} 0 ${l} 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 ${l} 0 ${x3} ${y3}Z`};
+let hi=-1;
+function donut(p){const T=2*Math.PI;let c=0;const mids=p.map(x=>{const m=(c+x/2)/100*T;c+=x;return m});hi=-1;
+let q=0;const hits=p.map((x,i)=>{const w=x/100*T,d=w>.03?arc(q,q+w,86,52):'';q+=w;return `<path class="hp" data-i="${i}" data-m="${mids[i]}" d="${d}"/>`}).join('');
+$('#ds').innerHTML=p.map((x,i)=>`<path class="vp" data-m="${mids[i]}" fill="${cols[i]}"/>`).join('')+hits;
+$('#lg').innerHTML=keys.map((k,i)=>`<span data-i="${i}" style="display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;cursor:pointer;transition:opacity .2s"><i style="width:10px;height:10px;border-radius:50%;background:${cols[i]}"></i>${k}</span>`).join('');
+const ps=$$('#ds .vp');anim(t=>{let a=0;p.forEach((x,i)=>{const w=x/100*T*t;ps[i].setAttribute('d',w>.03?arc(a+.012,a+w-.012,84,54):'');a+=w})},1000)}
+function hl(i){hi=i;$$('#ds .vp').forEach((p,j)=>{const on=j==i,m=+p.dataset.m,s=1.06,dx=Math.sin(m)*6,dy=-Math.cos(m)*6;p.style.transform=on?`translate(${110*(1-s)+dx}px,${110*(1-s)+dy}px) scale(${s})`:'none';p.style.opacity=i<0||on?1:.5});$$('#lg [data-i]').forEach((c,j)=>c.style.opacity=i<0||j==i?1:.45)}
+function tip(i,e){const t=$('#tip');if(i<0){t.classList.remove('on');$('#dnt').textContent=keys.length+' categories';return}
+const k=keys[i],s=spentBy(k),pl=plan[k],tot=exp.reduce((a,x)=>a+x.a,0),r=pl?s/pl:0,st=r>1?['er','Over plan']:r>.8?['wn','Close to limit']:['ok','On track'],lf=pl-s;
+t.innerHTML=`<div class="row" style="gap:8px;justify-content:flex-start"><i style="width:10px;height:10px;border-radius:50%;background:${cols[i]}"></i><b>${k}</b></div><div style="font:700 28px/36px var(--hd);margin:4px 0">${money(s)}</div><p class="mut">${(tot?s/tot*100:0).toFixed(1)}% of spent · Planned ${money(pl)}</p><p style="margin:4px 0 8px">${lf>=0?money(lf)+' left':money(-lf)+' over'}</p><span class="pill ${st[0]}">${st[1]}</span>`;
+$('#dnt').innerHTML=`<span><b style="font:700 20px var(--hd)">${money(s)}</b><br>${k}</span>`;
+const sv=$('#ds').getBoundingClientRect(),m=+$$('#ds .hp')[i].dataset.m,u=sv.width/220;t.style.left=Math.min(innerWidth-110,Math.max(110,sv.left+(110+Math.sin(m)*92)*u))+'px';t.style.top=Math.max(190,sv.top+(110-Math.cos(m)*92)*u)+'px';t.classList.add('on')}
+['pointermove','pointerdown'].forEach(n=>document.addEventListener(n,e=>{const el=e.target.closest('#ds [data-i],#lg [data-i]');if(!el){if(hi>=0){hl(-1);tip(-1)}return}const i=+el.dataset.i;if(i!=hi){hl(i);tip(i,e)}}));
+document.addEventListener('pointerout',e=>{if(!e.relatedTarget&&hi>=0){hl(-1);tip(-1)}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('vis');io.unobserve(t);setTimeout(()=>{t.style.transitionDelay='';t.classList.add('done')},1000)}}),{threshold:.1});
+function reveal(){$$('.view.on .card,.view.on .hero,#land .card,#land .hero').forEach((e,i)=>{e.classList.add('rv');e.classList.remove('vis','done');e.style.transitionDelay=Math.min(i,3)*60+'ms';io.observe(e)});requestAnimationFrame(()=>setTimeout(()=>$$('.bar b[data-w]').forEach(b=>b.style.width=b.dataset.w+'%'),250))}
+function confetti(){const c=['#2B5FCE','#5AB57A','#3E8DA5','#fff','#8CD3A8'];for(let i=0;i<36;i++){const s=document.createElement('i');s.className='cf';s.style.cssText=`left:${50+(Math.random()-.5)*20}%;background:${c[i%5]};--x:${(Math.random()-.5)*600}px;--y:${-200-Math.random()*300}px;--r:${Math.random()*720}deg`;document.body.appendChild(s);setTimeout(()=>s.remove(),1400)}}
+addEventListener('scroll',()=>{const h=document.documentElement;$('#sp').style.transform=`scaleX(${scrollY/Math.max(1,h.scrollHeight-innerHeight)})`},{passive:true});
+document.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
+function go(v){cur=v;$$('.view').forEach(e=>e.classList.remove('on'));$('#v-'+v).classList.add('on');
+ $$('nav button').forEach(b=>{const k=b.dataset.v;b.classList.toggle('on',k==v);b.classList.toggle('done',done.has(+k)&&k!=v)});
+ $('#nav').classList.remove('open');scrollTo(0,0);if(v==2)drawPlan();if(v==3)drawDash();if(v==5)drawRev();if(v=='rew')drawRew();if(v=='prof')drawProf();reveal()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v],[data-go]');if(!b)return;
+ const t=b.dataset.go??b.dataset.v;if(b.dataset.go!==undefined){done.add(cur)}
+ if(cur==1&&t==2){income=+$('#inc').value||5400;const s=+$('#goal').value;plan.Savings=Math.round(income*s/100);if(s>=20)once('save',20,'Savings goal set')}
+ go(isNaN(t)?t:+t)});
+$('#mb').onclick=()=>$('#nav').classList.toggle('open');
+const spentBy=k=>exp.filter(x=>x.c==k).reduce((s,x)=>s+x.a,0);
+function drawPlan(){$('#cats').innerHTML=keys.map(k=>`<div class="cat"><b>${k}</b><input type="range" min="0" max="${income}" step="10" value="${plan[k]}" data-k="${k}" aria-label="${k}"><span class="r" style="text-align:right" id="p-${k.replace(/\W/g,'')}">${money(plan[k])}</span></div>`).join('');
+ $$('#cats input').forEach(i=>i.oninput=()=>{plan[i.dataset.k]=+i.value;$('#p-'+i.dataset.k.replace(/\W/g,'')).textContent=money(i.value);left()});left()}
+function left(){const l=income-keys.reduce((s,k)=>s+plan[k],0);const e=$('#left');e.textContent=l==0?'Every dollar has a job. Ready to approve.':l>0?money(l)+' of '+money(income)+' still unassigned':money(-l)+' over your income. Reduce a category.';e.style.color=l<0?'var(--er)':''}
+$('#approve').onclick=()=>{const l=income-keys.reduce((s,k)=>s+plan[k],0);if(l<0)return toast('Plan is over income');done.add(2);once('plan',50,'Plan approved');go(3)};
+function drawDash(){const tot=exp.reduce((s,x)=>s+x.a,0);count($('#spent'),tot);
+ const h=spentBy('Housing & rent');$('#ins').textContent=`Housing & rent took ${(h/tot*100).toFixed(1)}% (${money(h)}) of what you’ve spent so far. You’ve used ${(tot/income*100).toFixed(1)}% of your ${money(income)} income.`;
+ donut(keys.map(k=>spentBy(k)/tot*100));$('#dnt').innerHTML=`${keys.length} categories`;
+ $('#prog').innerHTML=keys.map(k=>{const s=spentBy(k),p=plan[k],r=p?s/p:0,c=r>1?'er':r>.8?'wn':'';return `<div style="margin:12px 0"><div class="row"><b>${k}</b><span>${money(s)} of ${money(p)} <span class="pill ${c||'ok'}">${r>1?'Over':r>.8?'Close':'On track'}</span></span></div><div class="bar ${c}"><b style="width:0" data-w="${Math.min(100,r*100)}"></b></div></div>`}).join('');
+ $('#tb').innerHTML=exp.slice().reverse().map(x=>`<tr><td>${x.d}</td><td>${x.i}</td><td>${x.c}</td><td class="r">${money(x.a)}</td></tr>`).join('')}
+$('#save').onclick=()=>{const a=+$('#ea').value,i=$('#ei').value.trim();if(!i||!(a>0)){$('#err').textContent='Add what you bought and an amount above $0.';return}
+ $('#err').textContent='';const d=new Date($('#ed').value+'T00:00');exp.push({d:d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),i,c:$('#ec').value,a});$('#ei').value='';$('#ea').value='';done.add(4);G.exp++;award(10,'Expense saved');if(G.exp==3)once('e3',30,'Quest complete: 3 expenses');go(3)};
+function drawRev(){once('rev',25,'Month reviewed');const tot=exp.reduce((s,x)=>s+x.a,0);const over=keys.filter(k=>spentBy(k)>plan[k]&&k!='Savings');if(!over.length)once('guard',40,'Budget guardian');
+ $('#rev').innerHTML=`<div class="grid g3"><div class="low"><p class="mut">Income</p><h2>${money(income)}</h2></div><div class="low"><p class="mut">Actual spent</p><h2>${money(tot)}</h2></div><div class="low"><p class="mut">Unspent plan</p><h2>${money(Math.max(0,income-plan.Savings-tot))}</h2></div></div><p style="margin-top:16px">${over.length?'You went over plan in '+over.join(', ')+'. Suggested January amounts reflect this.':'You stayed within plan in every spending category. Nice work.'}</p>`;
+ $('#sug').textContent=`Keep savings at ${money(plan.Savings)} and carry the same plan. Categories you went over get a 10% increase, funded from Fun & other.`}
+$('#ap2').onclick=()=>{done.add(5);once('next',50,'January plan approved');go(0);done.add(0)};
+const G={pts:0,lv:1,streak:2,ci:0,exp:0,k:{},b:{}},P={name:'Alex Morgan',email:'alex.morgan@email.com',phone:'+91 98765 43210'};
+const LN=['Rookie','Saver','Planner','Strategist','Money pro','Legend'],lvl=()=>Math.floor(G.pts/150)+1,lname=()=>LN[Math.min(G.lv-1,5)];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),ini=()=>P.name.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const BD=[{n:'First step',d:'Log an expense',i:'👣',t:()=>G.exp>=1},{n:'Planner',d:'Approve a plan',i:'🗺️',t:()=>G.k.plan},{n:'Guardian',d:'Finish a month under budget',i:'🛡️',t:()=>G.k.guard},{n:'3-day streak',d:'Check in 3 days in a row',i:'🔥',t:()=>G.streak>=3},{n:'Profile pro',d:'Complete your profile',i:'🪪',t:()=>G.k.prof},{n:'Centurion',d:'Earn 100 points',i:'💯',t:()=>G.pts>=100},{n:'Level up',d:'Reach level 2',i:'🚀',t:()=>G.lv>=2}];
+function me(){$('#me').innerHTML=`<div class="av">${esc(ini())}</div><span><b>${esc(P.name)}</b><small>Level ${G.lv} ${lname()} · ${G.pts} pts</small></span>`}
+function award(n,why){G.pts+=n;const l0=G.lv;G.lv=lvl();let m=`${why} · +${n} pts`;BD.forEach(b=>{if(!G.b[b.n]&&b.t()){G.b[b.n]=1;m+=` · Badge: ${b.n}`}});if(G.lv>l0)m+=` · Level ${G.lv}!`;toast(m);if(G.lv>l0)confetti();me()}
+function once(k,n,why){if(G.k[k]){toast(why);return}G.k[k]=1;award(n,why)}
+function drawProf(){$('#pn').value=P.name;$('#pe').value=P.email;$('#pph').value=P.phone;$('#pav').textContent=ini();$('#pnm').textContent=P.name;$('#pls').textContent=`Level ${G.lv} ${lname()} · ${G.pts} points`;$('#perr').textContent=''}
+$('#psave').onclick=()=>{const n=$('#pn').value.trim(),e=$('#pe').value.trim(),p=$('#pph').value.trim();let m='';if(n.length<2)m='Enter your full name.';else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))m='Enter a valid email, like name@example.com.';else if(!/^\+?[0-9 ()-]{7,16}$/.test(p))m='Enter a valid phone number with 7 to 15 digits.';$('#perr').textContent=m;if(m)return;Object.assign(P,{name:n,email:e,phone:p});me();drawProf();once('prof',30,'Profile saved')};
+function drawRew(){const pr=(G.pts%150)/150,dots=Array.from({length:7},(_,i)=>`<i class="dt${i<G.streak?' on':''}"></i>`).join('');
+$('#rh').innerHTML=`<div class="row" style="justify-content:flex-start;gap:24px"><div class="ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="gg"><stop offset="0" stop-color="#2B5FCE"/><stop offset="1" stop-color="#5AB57A"/></linearGradient></defs><circle cx="60" cy="60" r="48" fill="none" stroke="rgba(26,58,92,.12)" stroke-width="10"/><circle id="rc" cx="60" cy="60" r="48" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" transform="rotate(-90 60 60)"/></svg><div><b>${G.lv}</b><span>Level</span></div></div><div style="flex:1;min-width:220px"><h2>${lname()}</h2><p class="mut"><b>${G.pts}</b> points · ${150-G.pts%150} to level ${G.lv+1}</p><div style="display:flex;gap:6px;margin:12px 0">${dots}</div><div class="row" style="justify-content:flex-start"><button class="btn" id="ci">${G.ci?'Checked in today':'Check in today'}</button><span class="mut">${G.streak}-day streak</span></div></div></div>`;
+setTimeout(()=>{const c=$('#rc');if(c)c.style.strokeDashoffset=301.6*(1-pr)},150);
+const Q=[{n:'Check in today',r:10,v:G.ci?1:0,m:1},{n:'Log 3 expenses',r:30,v:Math.min(G.exp,3),m:3},{n:'Approve your monthly plan',r:50,v:G.k.plan?1:0,m:1},{n:'Complete your profile',r:30,v:G.k.prof?1:0,m:1},{n:'Review the month',r:25,v:G.k.rev?1:0,m:1}];
+$('#rq').innerHTML=Q.map(q=>`<div class="q"><b>${q.n}</b><span class="pill ${q.v>=q.m?'ok':'wn'}">${q.v>=q.m?'Done':'+'+q.r+' pts'}</span><div class="bar" style="grid-column:1/-1"><b style="width:${q.v/q.m*100}%"></b></div></div>`).join('');
+const L=[{n:'Maya',p:420},{n:'Jordan',p:315},{n:'Sam',p:240},{n:'Riya',p:90},{n:'You',p:G.pts,me:1}].sort((a,b)=>b.p-a.p),mx=L[0].p||1;
+$('#rl').innerHTML=L.map((x,i)=>`<div class="q"><span>${i+1}. <b>${x.n}</b></span><span>${x.p} pts</span><div class="bar" style="grid-column:1/-1"><b style="width:${x.p/mx*100}%${x.me?'':';background:#8CD3A8'}"></b></div></div>`).join('');
+$('#rb').innerHTML=BD.map(b=>`<div class="tl${b.t()?'':' off'}"><i>${b.i}</i><b>${b.n}</b><p class="mut" style="font-size:12px">${b.d}</p></div>`).join('')}
+const PW='finova123',dg=s=>s.replace(/\D/g,'');
+function scr(s){document.body.className=s;$('#nav').classList.remove('open');scrollTo(0,0);if(s=='')reveal();if(s=='lg'){$('#dh').textContent=P.email+' · '+PW;setTimeout(()=>$('#lid').focus(),50)}}
+function login(){const id=$('#lid').value.trim(),pw=$('#lpw').value;let m='';
+if(!id||!pw)m='Enter your email or phone number and your password.';
+else{const d=dg(id),ph=dg(P.phone),ok=id.includes('@')?id.toLowerCase()==P.email.toLowerCase():(d.length>=7&&(ph==d||ph.endsWith(d)));if(!ok||pw!=PW)m='We couldn’t match those details. Check your email or phone number and password.'}
+$('#lerr').textContent=m;if(m)return;$('#lpw').value='';scr('app');go(cur);toast('Welcome back, '+P.name.split(' ')[0])}
+function out(){$('#lid').value='';$('#lpw').value='';$('#lerr').textContent='';scr('');toast('You’re logged out')}
+$('#lgo').onclick=login;$('#lo').onclick=out;
+['lid','lpw'].forEach(i=>$('#'+i).addEventListener('keydown',e=>{if(e.key=='Enter')login()}));
+$('#ldemo').onclick=()=>{$('#lid').value=P.email;$('#lpw').value=PW;$('#lerr').textContent=''};
+$('#lsh').onclick=()=>{const p=$('#lpw'),h=p.type=='password';p.type=h?'text':'password';$('#lsh').textContent=h?'Hide':'Show'};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-scr]');if(b){e.preventDefault();scr(b.dataset.scr)}});
+document.addEventListener('click',e=>{if(e.target.id=='ci'&&!G.ci){G.ci=1;G.streak++;award(10+Math.min(G.streak,7)*2,'Daily check-in');drawRew()}});
+me();
+go(0);
+</script></body></html>
